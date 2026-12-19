@@ -1800,12 +1800,8 @@
             tierCls = "tier-mid";
             adviceHtml = `<span class="advice-tag tier-mid">可清理</span>`;
           }
-        } else if (score < state.threshold + 1.0) {
-          tierCls = "tier-mid";
-          adviceHtml = `<span class="advice-tag tier-mid">待观察</span>`;
         } else {
-          tierCls = "tier-high";
-          adviceHtml = `<span class="advice-tag tier-high">保留</span>`;
+          adviceHtml = "";
         }
       }
 
