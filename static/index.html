@@ -41,6 +41,10 @@
       --export-bg: rgba(24, 32, 27, 0.94);
       --row-divider: rgba(255, 255, 255, 0.05);
       --input-bg: #222c26;
+      --scroll-track: transparent;
+      --scroll-thumb: rgba(159, 176, 165, 0.24);
+      --scroll-thumb-hover: rgba(52, 211, 153, 0.48);
+      color-scheme: dark;
     }
 
     /* FlClash Light Mode (Mint Ivory + Forest Emerald) */
@@ -72,9 +76,31 @@
       --export-bg: rgba(255, 255, 255, 0.95);
       --row-divider: rgba(17, 27, 21, 0.06);
       --input-bg: #edf3ef;
+      --scroll-track: transparent;
+      --scroll-thumb: rgba(20, 45, 30, 0.18);
+      --scroll-thumb-hover: rgba(22, 163, 74, 0.45);
+      color-scheme: light;
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      scrollbar-width: thin;
+      scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+    }
+    *::-webkit-scrollbar { width: 8px; height: 8px; }
+    *::-webkit-scrollbar-track { background: var(--scroll-track); }
+    *::-webkit-scrollbar-thumb {
+      background: var(--scroll-thumb);
+      border-radius: 999px;
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+    *::-webkit-scrollbar-thumb:hover {
+      background: var(--scroll-thumb-hover);
+      background-clip: content-box;
+    }
+    *::-webkit-scrollbar-corner { background: transparent; }
 
     html, body {
       margin: 0;
