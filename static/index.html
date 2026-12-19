@@ -79,11 +79,11 @@
     html, body {
       margin: 0;
       padding: 0;
-      min-height: 100vh;
+      height: 100%;
       font-family: var(--font-sans);
       color: var(--text-primary);
       background: var(--bg-base);
-      overflow-x: clip;
+      overflow: hidden;
       -webkit-font-smoothing: antialiased;
       transition: background 0.35s ease, color 0.35s ease;
     }
@@ -111,8 +111,12 @@
       position: relative;
       z-index: 1;
       max-width: 1320px;
+      height: 100vh;
       margin: 0 auto;
-      padding: 20px 20px 92px;
+      padding: 20px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
       animation: pageEnter 0.45s var(--ease-liquid) both;
     }
 
@@ -152,12 +156,8 @@
     }
 
     .sticky-chrome {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      padding-top: 20px;
-      margin-top: -20px;
-      background: linear-gradient(180deg, var(--bg-base) 0%, var(--bg-base) 90%, transparent 100%);
+      flex-shrink: 0;
+      background: transparent;
     }
 
     .controls-panel.is-collapsed {
@@ -462,8 +462,12 @@
 
     /* High-Density Compact Glass Sheet */
     .table-sheet {
-      overflow: clip;
-      padding: 0 0 6px;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 0;
       border-radius: 0 0 22px 22px;
       border-top: none;
     }
@@ -542,7 +546,14 @@
       background: rgba(16, 185, 129, 0.18);
     }
 
-    .list-container { display: flex; flex-direction: column; }
+    .list-container {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 72px;
+    }
 
     .media-row {
       content-visibility: auto;
