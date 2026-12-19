@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="static/logo.jpg" width="88" height="88" alt="Cine-Purge Logo" />
+
 # Cine-Purge
 
 **Local-First Cloud Drive Media Rating & Cleanup Tool**

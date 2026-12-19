@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="static/logo.jpg" width="88" height="88" alt="Cine-Purge Logo" />
+
 # Cine-Purge
 
 **本地优先的网盘低分影视资源辅助清理工具**
