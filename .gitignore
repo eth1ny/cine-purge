@@ -1,0 +1,28 @@
+# Python & Virtual Environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Local Database, IMDb Offline Index, Scan Cache, Cookies & Tokens
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.tsv.gz
+*.tmp
+
+# Personal Cloud Drive Exports & Env Secrets
+全部文件_文件目录.txt
+.env
+.env.*
+*.log
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
