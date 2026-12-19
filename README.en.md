@@ -37,7 +37,7 @@
 ### 1. Prerequisites
 
 - **Python 3.10+**: Download from [python.org](https://www.python.org/downloads/). On Windows, make sure to check **`Add python.exe to PATH`** during installation.
-- **AList (for live drive scanning)**: Make sure your AList instance is running with your cloud drives mounted, and have your **AList server URL** and credentials/token ready. *(Alternatively, you can import a local directory tree text export without connecting AList.)*
+- **AList (for live drive scanning)**: See the [AList GitHub](https://github.com/AlistGo/alist) or [AList Documentation](https://alistgo.com/) to set up AList and mount your cloud drives. Make sure your AList instance is running, and have your **AList server URL** and credentials/token ready. *(Alternatively, you can import a local directory tree text export without connecting AList.)*
 
 ### 2. Installation
 

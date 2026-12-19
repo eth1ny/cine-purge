@@ -40,6 +40,7 @@
    - 前往 [Python 官网](https://www.python.org/downloads/) 下载安装。
    - **Windows 用户注意**：安装界面最下方务必勾选 **`Add python.exe to PATH`**。
 2. **准备 AList（如果你要在线扫描网盘）**
+   - 前往 [AList GitHub](https://github.com/AlistGo/alist) 或 [AList 官方文档](https://alistgo.com/zh/) 了解安装与挂载网盘教程。
    - 确保你的 AList 已经在本地或局域网正常运行，并在 AList 中挂载好了需要清理的网盘。
    - 记住你的 **AList 访问地址**、登录账号密码（或 Token）。
    - *提示：如果暂不想连接 AList，也可以直接用网盘自带的“导出目录树”功能生成 `.txt` 文件后导入。*
