@@ -19,6 +19,7 @@
 **Cine-Purge** is a local-first web application that connects to your **AList** instance (or reads an exported directory tree) to scan cloud-drive media files, match them against **IMDb** and **Douban** ratings, and help you safely identify low-rated large files to reclaim storage space.
 
 > **Privacy & Safety First**: All scan indexes, offline rating databases, and optional API keys / cookies are stored **100% locally in `data/`** and never sent to any third-party cloud. Scanning is strictly read-only; files are only moved to quarantine or deleted when you explicitly select and confirm them.
+<img width="1460" height="820" alt="cine-purge" src="https://github.com/user-attachments/assets/bb85a7aa-05d7-4066-8b3d-bfe006cd8afc" />
 
 ## ✨ Key Features
 
