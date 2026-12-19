@@ -855,7 +855,71 @@
       padding: 20px;
     }
     .modal-backdrop.show { display: grid; animation: pageEnter 0.28s var(--ease-liquid) both; }
-    .modal-card { width: 100%; max-width: 460px; padding: 22px; }
+    .modal-card { width: 100%; max-width: 460px; max-height: 88vh; overflow-y: auto; padding: 22px; }
+    .modal-card.modal-wide {
+      max-width: 740px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-header {
+      padding: 18px 22px 14px;
+      border-bottom: 1px solid var(--row-divider);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .modal-header h3 { margin: 0; font-size: 16.5px; }
+    .modal-body {
+      padding: 16px 22px;
+      overflow-y: auto;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .modal-footer {
+      padding: 12px 22px 16px;
+      border-top: 1px solid var(--row-divider);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .settings-section-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .setting-card {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--glass-pill-bg);
+      border: 1px solid var(--glass-border-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .setting-card-title { font-size: 13px; font-weight: 700; }
+    .setting-card-desc { font-size: 11.5px; color: var(--text-secondary); margin-top: 3px; line-height: 1.45; }
+    .setting-card-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    @media (max-width: 680px) {
+      .settings-grid { grid-template-columns: 1fr; }
+    }
     .modal-card h3 { margin: 0 0 8px; font-size: 17px; }
 
     .field { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
@@ -1052,86 +1116,106 @@
 
   <!-- Unified Settings & Data Sources Modal -->
   <div class="modal-backdrop" id="settingsModal" onclick="if(event.target===this) closeSettingsModal()">
-    <div class="glass-panel modal-card">
-      <h3>连接、索引与数据源设置</h3>
-      <div style="padding:12px;border-radius:14px;background:var(--glass-pill-bg);border:1px solid var(--glass-border-soft);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
-        <div>
-          <div style="font-size:13px;font-weight:700;">AList 网盘与离线目录树</div>
-          <div id="alistModalDesc" style="font-size:11.5px;color:var(--text-secondary);margin-top:2px;">检查连接状态...</div>
-        </div>
-        <div style="display:flex;gap:6px;flex-shrink:0;">
-          <button type="button" class="glass-btn" style="padding:6px 11px;font-size:12px;" onclick="closeSettingsModal(); openLoginModal();">AList 登录</button>
-          <button type="button" class="glass-btn" style="padding:6px 11px;font-size:12px;" onclick="closeSettingsModal(); openLocalTreeModal();">导入目录树</button>
-        </div>
+    <div class="glass-panel modal-card modal-wide">
+      <div class="modal-header">
+        <h3>连接、索引与数据源设置</h3>
+        <button type="button" class="controls-collapse-btn" onclick="closeSettingsModal()">✕</button>
       </div>
-      <div style="padding:12px;border-radius:14px;background:var(--glass-pill-bg);border:1px solid var(--glass-border-soft);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+      <div class="modal-body">
         <div>
-          <div style="font-size:13px;font-weight:700;">网盘扫描列表缓存</div>
-          <div style="font-size:11.5px;color:var(--text-secondary);margin-top:2px;">仅清空已扫描的网盘文件列表，保留本地 IMDb 离线库与登录配置</div>
-        </div>
-        <button type="button" class="glass-btn" style="padding:6px 11px;font-size:12px;flex-shrink:0;" onclick="clearScanCache()">清理网盘索引</button>
-      </div>
-      <div style="padding:12px;border-radius:14px;background:var(--glass-pill-bg);border:1px solid var(--glass-border-soft);margin-bottom:12px;">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-          <div>
-            <div style="font-size:13px;font-weight:700;">本地 IMDb 离线极速索引</div>
-            <div id="indexStatusDesc" style="font-size:11.5px;color:var(--text-secondary);margin-top:2px;">检查中...</div>
+          <div class="settings-section-title">数据源与索引管理</div>
+          <div class="settings-grid">
+            <div class="setting-card">
+              <div>
+                <div class="setting-card-title">AList 网盘与离线目录树</div>
+                <div class="setting-card-desc" id="alistModalDesc">检查连接状态...</div>
+              </div>
+              <div class="setting-card-actions">
+                <button type="button" class="glass-btn" style="padding:5px 11px;font-size:12px;" onclick="closeSettingsModal(); openLoginModal();">AList 登录</button>
+                <button type="button" class="glass-btn" style="padding:5px 11px;font-size:12px;" onclick="closeSettingsModal(); openLocalTreeModal();">导入目录树</button>
+              </div>
+            </div>
+
+            <div class="setting-card">
+              <div>
+                <div class="setting-card-title">本地 IMDb 离线极速索引</div>
+                <div class="setting-card-desc" id="indexStatusDesc">检查中...</div>
+              </div>
+              <div class="setting-card-actions">
+                <button type="button" class="glass-btn primary" style="padding:5px 12px;font-size:12px;" onclick="buildLocalIndex()">构建索引</button>
+                <button type="button" class="glass-btn" style="padding:5px 12px;font-size:12px;" onclick="clearLocalIndex()">清理缓存</button>
+              </div>
+            </div>
+
+            <div class="setting-card">
+              <div>
+                <div class="setting-card-title">网盘扫描列表缓存</div>
+                <div class="setting-card-desc">仅清空已扫描的文件列表，保留 IMDb 离线库与登录配置</div>
+              </div>
+              <div class="setting-card-actions">
+                <button type="button" class="glass-btn" style="padding:5px 11px;font-size:12px;" onclick="clearScanCache()">清理网盘索引</button>
+              </div>
+            </div>
+
+            <div class="setting-card">
+              <div>
+                <div class="setting-card-title">未识别 / 待确认二次补全</div>
+                <div class="setting-card-desc">使用 Wikipedia 桥接、IMDb 中文检索与可选 AI 兜底定位</div>
+              </div>
+              <div class="setting-card-actions">
+                <button type="button" class="glass-btn" style="padding:5px 11px;font-size:12px;" onclick="closeSettingsModal(); enrichUnresolved();">二次补全</button>
+              </div>
+            </div>
           </div>
-          <div style="display:flex;gap:6px;">
-            <button type="button" class="glass-btn primary" style="padding:6px 12px;font-size:12px;" onclick="buildLocalIndex()">构建索引</button>
-            <button type="button" class="glass-btn" style="padding:6px 12px;font-size:12px;" onclick="clearLocalIndex()">清理缓存</button>
+        </div>
+
+        <div>
+          <div class="settings-section-title">评分接口与可选 AI 配置（全部仅存本地）</div>
+          <div class="settings-grid">
+            <div class="field" style="margin-top:0;">
+              <label>
+                <span>TMDB API Key / Token（可选）</span>
+                <button type="button" class="help-chip" onclick="openHelpModal('tmdb')">? 怎么获取</button>
+              </label>
+              <input id="tmdbKeyInput" autocomplete="off" placeholder="留空表示不修改" />
+            </div>
+
+            <div class="field" style="margin-top:0;">
+              <label>
+                <span>OMDb API Key（可选，每日 1000 次）</span>
+                <button type="button" class="help-chip" onclick="openHelpModal('omdb')">? 怎么获取</button>
+              </label>
+              <input id="omdbKeyInput" autocomplete="off" placeholder="留空表示不修改" />
+            </div>
+
+            <div class="field" style="margin-top:0;">
+              <label>
+                <span>豆瓣 Cookie（仅存本地）</span>
+                <span style="display:inline-flex;gap:6px;align-items:center;">
+                  <a class="help-chip" href="https://accounts.douban.com/passport/login" target="_blank" style="text-decoration:none;">去登录豆瓣</a>
+                  <button type="button" class="help-chip" onclick="openHelpModal('douban')">? 怎么获取</button>
+                </span>
+              </label>
+              <input id="doubanCookieInput" autocomplete="off" placeholder="留空表示不修改" />
+            </div>
+
+            <div class="field" style="margin-top:0;">
+              <label><span>AI 辅助解析（OpenAI 兼容，可选）</span></label>
+              <input id="aiBaseUrlInput" autocomplete="off" placeholder="Base URL（默认 https://api.openai.com/v1）" />
+              <div style="display:grid;grid-template-columns:1fr 116px;gap:6px;margin-top:2px;">
+                <input id="aiApiKeyInput" autocomplete="off" placeholder="API Key（留空不修改）" />
+                <input id="aiModelInput" autocomplete="off" placeholder="gpt-4o-mini" />
+              </div>
+            </div>
           </div>
         </div>
       </div>
-      <p style="font-size: 12px; color: var(--text-secondary); margin: 0 0 10px;">
-        构建本地索引后，2 万条文件扫描只需数秒（0 联网）；清理完成后可点「清理缓存」释放磁盘空间。
-      </p>
-      <div class="field">
-        <label>
-          <span>TMDB API Key / Token（可选）</span>
-          <button type="button" class="help-chip" onclick="openHelpModal('tmdb')">? 怎么获取</button>
-        </label>
-        <input id="tmdbKeyInput" autocomplete="off" placeholder="留空表示不修改" />
-      </div>
-      <div class="field">
-        <label>
-          <span>OMDb API Key（可选，每日 1000 次）</span>
-          <button type="button" class="help-chip" onclick="openHelpModal('omdb')">? 怎么获取</button>
-        </label>
-        <input id="omdbKeyInput" autocomplete="off" placeholder="留空表示不修改" />
-      </div>
-      <div class="field">
-        <label>
-          <span>豆瓣 Cookie（仅存本地）</span>
-          <span style="display:inline-flex;gap:6px;align-items:center;">
-            <a class="help-chip" href="https://accounts.douban.com/passport/login" target="_blank" style="text-decoration:none;">去登录豆瓣</a>
-            <button type="button" class="help-chip" onclick="openHelpModal('douban')">? 怎么获取</button>
-          </span>
-        </label>
-        <input id="doubanCookieInput" autocomplete="off" placeholder="留空表示不修改" />
-      </div>
-      <div style="padding:12px;border-radius:14px;background:var(--glass-pill-bg);border:1px solid var(--glass-border-soft);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
-        <div>
-          <div style="font-size:13px;font-weight:700;">未识别 / 待确认二次精准补全</div>
-          <div style="font-size:11.5px;color:var(--text-secondary);margin-top:2px;">使用 Wikipedia 桥接、IMDb 中文搜索与可选 AI 对未匹配条目做二次定位</div>
+      <div class="modal-footer">
+        <div id="apiMsg" style="font-size:12px;color:#10b981;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></div>
+        <div style="display:flex;gap:10px;flex-shrink:0;">
+          <button type="button" class="glass-btn" onclick="closeSettingsModal()">取消</button>
+          <button type="button" class="glass-btn primary" onclick="saveSettings()">保存配置</button>
         </div>
-        <button type="button" class="glass-btn" style="padding:6px 11px;font-size:12px;flex-shrink:0;" onclick="closeSettingsModal(); enrichUnresolved();">二次补全</button>
-      </div>
-      <div class="field">
-        <label><span>AI 辅助解析 Base URL（可选，OpenAI 兼容）</span></label>
-        <input id="aiBaseUrlInput" autocomplete="off" placeholder="https://api.openai.com/v1" />
-      </div>
-      <div class="field">
-        <label><span>AI API Key / 模型名（仅用于疑难杂症兜底，可选）</span></label>
-        <div style="display:grid;grid-template-columns:1fr 130px;gap:8px;">
-          <input id="aiApiKeyInput" autocomplete="off" placeholder="sk-...（留空不修改）" />
-          <input id="aiModelInput" autocomplete="off" placeholder="gpt-4o-mini" />
-        </div>
-      </div>
-      <div id="apiMsg" style="font-size:12px;color:#10b981;margin-top:8px;"></div>
-      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px;">
-        <button type="button" class="glass-btn" onclick="closeSettingsModal()">取消</button>
-        <button type="button" class="glass-btn primary" onclick="saveSettings()">保存配置</button>
       </div>
     </div>
   </div>
