@@ -23,7 +23,7 @@
 
 ## ✨ Key Features
 
-- **AList & Offline Tree Support**: Works with any cloud drive mounted in your AList server, or from a locally exported directory tree file.
+- **AList & Offline Tree Support**: Works with major cloud drives mounted in your AList server (Baidu Netdisk, Aliyun Drive, Quark, 115, Tianyi Cloud, Thunder/Xunlei, UC Drive, Lanzou, PikPak, Google Drive, OneDrive, etc.), or from a locally exported directory tree file.
 - **Smart Episode Grouping**: Automatically collapses sequential episode files (`01/02/03`, `S01E01`, etc.) in the same folder into a single TV series entry.
 - **Dual-Platform Rating View**: Displays both **IMDb** and **Douban** ratings with independent toggles, flexible sorting (rating, file size, release year), and threshold filtering.
 - **Fast Offline IMDb Index**: One-click download and SQLite indexing of IMDb's official public datasets for near-instant local matching across tens of thousands of files.
